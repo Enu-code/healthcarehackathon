@@ -1,6 +1,6 @@
 # 🏥 Health Insights Frontend
 
-A clean, non-chatbot UI web app for health insights built with **React (Vite)** + **Tailwind CSS**. Upload lab reports, prescriptions, and skin photos to get instant AI-powered health analysis.
+A clean, non-chatbot UI web app for health insights built with **React (Vite)** + **Tailwind CSS**. The app now uses a full auth flow with a landing page, sign-in page, and authenticated dashboard. Upload lab reports, prescriptions, and skin photos to get instant AI-powered health analysis.
 
 ---
 
@@ -10,7 +10,10 @@ A clean, non-chatbot UI web app for health insights built with **React (Vite)** 
 - **💊 Prescription Decoder** – Extract medicines, dosages, and warnings from prescription images
 - **🧴 Skin Analyzer** – Get AI-powered skin condition assessment with care recommendations
 - **📊 Health Summary** – View overall health score and key health issues
+- **🏠 Landing Page** – Marketing-style entry screen with a clear Get Started flow
+- **🔐 Sign In / Sign Up** – Full-page auth form with validation
 - **🏠 Dashboard** – Central hub with quick access to all features
+- **💾 Prescription History** – Keeps uploaded prescriptions in memory and opens a detail modal
 - **🔒 Premium UI** – Non-functional premium section for future expansion
 
 ---
@@ -36,7 +39,15 @@ A clean, non-chatbot UI web app for health insights built with **React (Vite)** 
    ```bash
    npm run dev
    ```
-   The app will automatically open at `http://localhost:5173`
+  The app will automatically open at `http://localhost:5173`
+
+### App Flow
+
+1. Start on the landing page
+2. Click **Get Started** to open the sign-in page
+3. Sign in or create an account to enter the dashboard
+4. Use the dashboard to navigate to reports, prescriptions, skin analysis, and the health summary
+5. Prescription uploads are stored in memory and shown in the prescription history list
 
 4. **Build for production**
    ```bash
@@ -51,7 +62,9 @@ A clean, non-chatbot UI web app for health insights built with **React (Vite)** 
 healthcarehackathon/
 ├── src/
 │   ├── pages/
-│   │   ├── DashboardPage.jsx          # Main landing page
+│   │   ├── LandingPage.jsx           # Public landing page
+│   │   ├── SignInPage.jsx            # Full-page authentication form
+│   │   ├── DashboardPage.jsx         # Authenticated dashboard and feature launcher
 │   │   ├── ReportAnalyzerPage.jsx     # Lab report analysis
 │   │   ├── PrescriptionDecoderPage.jsx # Prescription analysis
 │   │   ├── SkinAnalyzerPage.jsx       # Skin analysis
@@ -177,10 +190,12 @@ All API calls are currently mocked in `src/services/apiClient.js`. The backend w
 
 ## 🔄 Navigation
 
-The app uses simple state-based routing (no React Router yet). Pages are controlled via the `currentPage` state in `App.jsx`.
+The app uses simple state-based routing (no React Router yet). Pages are controlled via the `appState` and `currentPage` state in `App.jsx`.
 
 **Available Routes:**
-- `/` → Dashboard (home)
+- `/` → Landing page
+- `signin` → Sign in / sign up page
+- `dashboard` → Authenticated dashboard
 - `report` → Lab Report Analyzer
 - `prescription` → Prescription Decoder
 - `skin` → Skin Analyzer
@@ -214,7 +229,8 @@ npm run preview
 ```
 
 ### Key Features Implemented
-✅ 5 main pages with full UI  
+✅ Landing page, sign-in page, and authenticated dashboard  
+✅ 5 main feature pages with full UI  
 ✅ Reusable components  
 ✅ Mock API functions  
 ✅ Responsive design  
@@ -222,6 +238,7 @@ npm run preview
 ✅ Drag-and-drop file upload  
 ✅ Image preview  
 ✅ Smooth animations and transitions  
+✅ In-memory prescription history with modal details view  
 ✅ Premium UI placeholder  
 ✅ Navigation header and footer  
 
@@ -234,7 +251,7 @@ npm run preview
 3. Implement proper error handling and retry logic
 4. Add loading states and error boundaries
 5. Connect to real backend endpoints
-6. Add user authentication
+6. Persist authentication and prescription history
 7. Implement data caching and state management (Redux/Zustand)
 
 ---
