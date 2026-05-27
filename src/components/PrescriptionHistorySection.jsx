@@ -5,14 +5,14 @@ export default function PrescriptionHistorySection({ prescriptions }) {
 
   if (prescriptions.length === 0) {
     return (
-      <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-200">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-          <span className="text-3xl mr-3">💊</span> Prescription History
+      <div className="glass-card p-8 border border-white/8">
+        <h2 className="text-xl font-bold font-heading text-text-primary mb-6 flex items-center gap-2">
+          <span>💊</span> Prescription History
         </h2>
         <div className="text-center py-12">
-          <div className="text-6xl mb-4 opacity-30">📝</div>
-          <p className="text-gray-600 text-lg">No prescriptions uploaded yet</p>
-          <p className="text-gray-500 text-sm mt-2">
+          <div className="text-6xl mb-4 opacity-30 select-none">📝</div>
+          <p className="text-text-primary text-base font-heading font-semibold">No prescriptions uploaded yet</p>
+          <p className="text-text-muted text-sm mt-2 font-body">
             Use the Prescription Decoder to upload and track your prescriptions
           </p>
         </div>
@@ -21,9 +21,9 @@ export default function PrescriptionHistorySection({ prescriptions }) {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-200">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-        <span className="text-3xl mr-3">💊</span> Prescription History ({prescriptions.length})
+    <div className="glass-card p-8 border border-white/8">
+      <h2 className="text-xl font-bold font-heading text-text-primary mb-6 flex items-center gap-2">
+        <span>💊</span> Prescription History ({prescriptions.length})
       </h2>
 
       {/* Prescriptions List */}
@@ -37,67 +37,75 @@ export default function PrescriptionHistorySection({ prescriptions }) {
             <div
               key={idx}
               onClick={() => setSelectedPrescription(prescription)}
-              className="border border-gray-200 rounded-lg p-5 hover:border-blue-400 hover:shadow-md transition-all cursor-pointer hover:bg-blue-50"
+              className="glass-card border border-white/5 p-5 hover:border-teal-accent/30 hover:bg-white/10 transition-all duration-200 cursor-pointer flex gap-4 items-center active-scale-down"
             >
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <p className="text-sm text-gray-500 mb-2">📅 {prescription.date}</p>
-                  <p className="font-semibold text-gray-900 mb-2">
-                    {prescription.medicines.length} Medicine{prescription.medicines.length !== 1 ? 's' : ''}
-                  </p>
-                  <p className="text-sm text-gray-700">{medicineNames}</p>
+              {/* Thumbnail on left */}
+              <div className="w-16 h-20 rounded-lg border border-white/10 bg-white/5 flex flex-col justify-between p-2.5 flex-shrink-0 select-none text-text-muted">
+                <div className="text-xs font-heading font-extrabold text-teal-accent tracking-tighter">Rx</div>
+                <div className="space-y-1 mt-1">
+                  <div className="w-8 h-1 bg-white/20 rounded"></div>
+                  <div className="w-10 h-1 bg-white/20 rounded"></div>
+                  <div className="w-6 h-1 bg-white/20 rounded"></div>
                 </div>
-                <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                  prescription.urgency === 'High'
-                    ? 'bg-red-100 text-red-800'
-                    : prescription.urgency === 'Medium'
-                    ? 'bg-yellow-100 text-yellow-800'
-                    : 'bg-green-100 text-green-800'
-                }`}>
-                  {prescription.urgency}
-                </div>
+                <div className="text-[7px] font-mono text-right text-text-muted/60 mt-1">IMAGE</div>
               </div>
-              <div className="mt-3 text-right">
-                <span className="text-blue-600 text-sm font-semibold hover:text-blue-700">
-                  View Details →
-                </span>
+
+              {/* Details */}
+              <div className="flex-1 min-w-0">
+                <div className="flex justify-between items-start gap-4 mb-2">
+                  <p className="text-xs text-text-muted font-mono">📅 {prescription.date}</p>
+                  <div className={`px-2.5 py-0.5 rounded-full text-[10px] font-heading font-semibold uppercase tracking-wider ${
+                    prescription.urgency === 'High'
+                      ? 'bg-danger-red/10 text-danger-red border border-danger-red/20'
+                      : prescription.urgency === 'Medium'
+                      ? 'bg-warning-amber/10 text-warning-amber border border-warning-amber/20'
+                      : 'bg-teal-accent/10 text-teal-accent border border-teal-accent/20'
+                  }`}>
+                    {prescription.urgency}
+                  </div>
+                </div>
+                
+                <p className="font-bold font-heading text-text-primary text-sm sm:text-base mb-1 truncate">
+                  {prescription.medicines.length} Medicine{prescription.medicines.length !== 1 ? 's' : ''}
+                </p>
+                <p className="text-xs text-text-muted font-body truncate leading-relaxed">{medicineNames}</p>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Details Modal */}
+      {/* Details Modal - Dark overlay with slide up card */}
       {selectedPrescription && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-dark-navy/80 backdrop-blur-md flex items-end sm:items-center justify-center z-50 p-4 transition-all duration-300">
+          <div className="glass-card max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.6)] flex flex-col">
             {/* Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 flex items-center justify-between sticky top-0">
-              <h3 className="text-2xl font-bold">Prescription Details</h3>
+            <div className="bg-gradient-to-r from-teal-accent/10 to-violet-accent/10 border-b border-white/10 p-6 flex items-center justify-between sticky top-0 backdrop-blur-md bg-dark-navy/90 z-10">
+              <h3 className="text-xl font-bold font-heading text-text-primary">Prescription Details</h3>
               <button
                 onClick={() => setSelectedPrescription(null)}
-                className="text-2xl hover:opacity-80 transition-opacity"
+                className="text-text-muted hover:text-text-primary text-2xl w-8 h-8 rounded-full hover:bg-white/5 flex items-center justify-center transition-colors active-scale-down"
               >
                 ✕
               </button>
             </div>
 
             {/* Content */}
-            <div className="p-8 space-y-6">
+            <div className="p-8 space-y-6 overflow-y-auto">
               {/* Date and Urgency */}
-              <div className="flex items-center justify-between pb-6 border-b border-gray-200">
+              <div className="flex items-center justify-between pb-6 border-b border-white/5">
                 <div>
-                  <p className="text-gray-600 text-sm">Upload Date</p>
-                  <p className="text-lg font-semibold text-gray-900">
+                  <p className="text-text-muted text-[10px] font-semibold uppercase tracking-wider font-heading mb-1">Upload Date</p>
+                  <p className="text-base font-bold font-mono text-text-primary">
                     📅 {selectedPrescription.date}
                   </p>
                 </div>
-                <div className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                <div className={`px-4 py-2 rounded-full text-xs font-semibold font-heading uppercase tracking-wider ${
                   selectedPrescription.urgency === 'High'
-                    ? 'bg-red-100 text-red-800'
+                    ? 'bg-danger-red/10 text-danger-red border border-danger-red/20'
                     : selectedPrescription.urgency === 'Medium'
-                    ? 'bg-yellow-100 text-yellow-800'
-                    : 'bg-green-100 text-green-800'
+                    ? 'bg-warning-amber/10 text-warning-amber border border-warning-amber/20'
+                    : 'bg-teal-accent/10 text-teal-accent border border-teal-accent/20'
                 }`}>
                   🚨 {selectedPrescription.urgency} Priority
                 </div>
@@ -105,40 +113,38 @@ export default function PrescriptionHistorySection({ prescriptions }) {
 
               {/* Medicines List */}
               <div>
-                <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
-                  <span className="text-2xl mr-2">💊</span> Medicines ({selectedPrescription.medicines.length})
+                <h4 className="text-base font-bold font-heading text-text-primary mb-4 flex items-center gap-2">
+                  <span>💊</span> Medicines ({selectedPrescription.medicines.length})
                 </h4>
                 <div className="space-y-4">
                   {selectedPrescription.medicines.map((medicine, idx) => (
-                    <div key={idx} className="bg-gray-50 border border-gray-200 rounded-lg p-5">
-                      <div className="flex items-start justify-between mb-3">
-                        <h5 className="text-lg font-bold text-gray-900">{medicine.name}</h5>
-                        <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded text-xs font-semibold">
+                    <div key={idx} className="bg-white/3 border border-white/5 rounded-2xl p-5 font-body">
+                      <div className="flex justify-between items-start gap-4 mb-3">
+                        <h5 className="text-base font-bold font-heading text-teal-accent">{medicine.name}</h5>
+                        <span className="bg-teal-accent/10 text-teal-accent border border-teal-accent/25 px-2.5 py-0.5 rounded text-[10px] font-heading font-extrabold uppercase tracking-wider select-none">
                           Rx
                         </span>
                       </div>
 
-                      <div className="space-y-3">
+                      <div className="space-y-3 text-text-muted text-sm font-body">
                         <div>
-                          <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1">
+                          <p className="text-[10px] font-semibold text-text-muted uppercase tracking-wider font-heading mb-1">
                             Purpose
                           </p>
-                          <p className="text-gray-900">{medicine.purpose}</p>
+                          <p className="text-text-primary leading-relaxed">{medicine.purpose}</p>
                         </div>
 
                         <div>
-                          <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1">
+                          <p className="text-[10px] font-semibold text-text-muted uppercase tracking-wider font-heading mb-1">
                             Dosage
                           </p>
-                          <p className="text-gray-900">{medicine.dosage}</p>
+                          <p className="text-text-primary font-mono">{medicine.dosage}</p>
                         </div>
 
                         {medicine.warning && (
-                          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
-                            <p className="flex items-start text-sm text-yellow-900">
-                              <span className="mr-2">⚠️</span>
-                              <span>{medicine.warning}</span>
-                            </p>
+                          <div className="bg-warning-amber/5 border border-warning-amber/15 rounded-xl p-3 flex items-start gap-2">
+                            <span className="text-warning-amber select-none">⚠️</span>
+                            <span className="text-xs text-warning-amber leading-relaxed font-body">{medicine.warning}</span>
                           </div>
                         )}
                       </div>
@@ -148,28 +154,28 @@ export default function PrescriptionHistorySection({ prescriptions }) {
               </div>
 
               {/* Important Notes */}
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-5">
-                <h4 className="font-bold text-blue-900 mb-3 flex items-center">
-                  <span className="text-xl mr-2">ℹ️</span> Important Notes
+              <div className="bg-teal-accent/5 border border-teal-accent/15 rounded-2xl p-5 font-body">
+                <h4 className="font-bold font-heading text-teal-accent mb-3 flex items-center gap-2 text-sm sm:text-base">
+                  <span>ℹ</span> Important Notes
                 </h4>
-                <ul className="text-sm text-blue-900 space-y-2">
-                  <li>• Always follow the prescribed dosage as indicated</li>
-                  <li>• Do not skip doses unless advised by your doctor</li>
-                  <li>• Store medicines in cool, dry places away from moisture</li>
-                  <li>• Inform your doctor of any allergies or side effects</li>
+                <ul className="text-xs sm:text-sm text-text-muted space-y-2">
+                  <li className="flex items-start gap-1.5"><span className="text-teal-accent font-bold">•</span><span>Always follow the prescribed dosage as indicated</span></li>
+                  <li className="flex items-start gap-1.5"><span className="text-teal-accent font-bold">•</span><span>Do not skip doses unless advised by your doctor</span></li>
+                  <li className="flex items-start gap-1.5"><span className="text-teal-accent font-bold">•</span><span>Store medicines in cool, dry places away from moisture</span></li>
+                  <li className="flex items-start gap-1.5"><span className="text-teal-accent font-bold">•</span><span>Inform your doctor of any allergies or side effects</span></li>
                 </ul>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="bg-gray-50 px-8 py-4 border-t border-gray-200 flex gap-3">
+            <div className="bg-dark-card border-t border-white/5 px-8 py-4 flex gap-4">
               <button
                 onClick={() => setSelectedPrescription(null)}
-                className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-900 font-bold py-2 px-4 rounded-lg transition-colors"
+                className="flex-1 bg-white/5 border border-white/8 hover:bg-white/10 text-text-primary font-bold h-12 rounded-full transition-all duration-200 active-scale-down font-heading tracking-wide"
               >
                 Close
               </button>
-              <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+              <button className="flex-1 bg-gradient-to-r from-teal-accent to-teal-400 text-dark-navy font-bold h-12 rounded-full transition-all duration-200 active-scale-down font-heading tracking-wide shadow-[0_0_10px_rgba(45,212,191,0.25)]">
                 Download
               </button>
             </div>

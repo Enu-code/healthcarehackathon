@@ -94,33 +94,33 @@ export default function AuthModal({ isOpen, onClose, onLogin }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-dark-navy/80 backdrop-blur-md flex items-center justify-center z-50 p-4 transition-all duration-300">
+      <div className="glass-card max-w-md w-full border border-white/10 p-8 shadow-[0_24px_64px_rgba(0,0,0,0.6)] max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">
+          <h2 className="text-xl font-bold font-heading text-text-primary">
             {isLoginMode ? 'Login' : 'Create Account'}
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-700 text-2xl"
+            className="text-text-muted hover:text-text-primary text-2xl w-8 h-8 rounded-full hover:bg-white/5 flex items-center justify-center transition-colors active-scale-down"
           >
             ✕
           </button>
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex gap-4 mb-6">
+        <div className="flex border-b border-white/10 mb-6 pb-0.5">
           <button
             onClick={() => {
               setIsLoginMode(true);
               setSubmitMessage('');
               setErrors({});
             }}
-            className={`flex-1 py-2 px-4 rounded-lg font-semibold transition-colors ${
+            className={`flex-1 py-3 font-heading font-semibold transition-all duration-200 active-scale-down border-b-2 ${
               isLoginMode
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                ? 'border-teal-accent text-teal-accent'
+                : 'border-transparent text-text-muted hover:text-text-primary'
             }`}
           >
             Login
@@ -131,10 +131,10 @@ export default function AuthModal({ isOpen, onClose, onLogin }) {
               setSubmitMessage('');
               setErrors({});
             }}
-            className={`flex-1 py-2 px-4 rounded-lg font-semibold transition-colors ${
+            className={`flex-1 py-3 font-heading font-semibold transition-all duration-200 active-scale-down border-b-2 ${
               !isLoginMode
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                ? 'border-teal-accent text-teal-accent'
+                : 'border-transparent text-text-muted hover:text-text-primary'
             }`}
           >
             Sign Up
@@ -143,114 +143,138 @@ export default function AuthModal({ isOpen, onClose, onLogin }) {
 
         {/* Success Message */}
         {submitMessage && (
-          <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-lg mb-6">
+          <div className="bg-teal-accent/10 border border-teal-accent/20 text-teal-accent p-4 rounded-xl mb-6 font-body text-sm">
             {submitMessage}
           </div>
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-6">
           {/* Name Field */}
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Full Name *
-            </label>
+          <div className="relative">
             <input
               type="text"
               name="name"
+              id="auth-name"
               value={formData.name}
               onChange={handleInputChange}
-              placeholder="Enter your full name"
-              className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+              placeholder=" "
+              className={`peer w-full px-4 pt-6 pb-2 bg-white/5 border-b-2 focus:outline-none transition-all-custom font-body text-text-primary rounded-t-lg ${
                 errors.name
-                  ? 'border-red-500 focus:ring-red-500'
-                  : 'border-gray-300 focus:ring-blue-500'
+                  ? 'border-danger-red focus:border-danger-red bg-danger-red/5'
+                  : 'border-white/10 focus:border-teal-accent'
               }`}
             />
+            <label 
+              htmlFor="auth-name"
+              className="absolute left-4 top-2.5 text-xs text-text-muted transition-all-custom peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2.5 peer-focus:text-xs peer-focus:text-teal-accent pointer-events-none font-heading"
+            >
+              Full Name *
+            </label>
             {errors.name && (
-              <p className="text-red-600 text-sm mt-1">{errors.name}</p>
+              <p className="text-danger-red text-sm mt-1.5 flex items-center font-body">
+                <span className="mr-1">⚠️</span> {errors.name}
+              </p>
             )}
           </div>
 
           {/* Age Field */}
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Age *
-            </label>
+          <div className="relative">
             <input
               type="number"
               name="age"
+              id="auth-age"
               value={formData.age}
               onChange={handleInputChange}
-              placeholder="Enter your age"
+              placeholder=" "
               min="1"
               max="150"
-              className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+              className={`peer w-full px-4 pt-6 pb-2 bg-white/5 border-b-2 focus:outline-none transition-all-custom font-body text-text-primary rounded-t-lg ${
                 errors.age
-                  ? 'border-red-500 focus:ring-red-500'
-                  : 'border-gray-300 focus:ring-blue-500'
+                  ? 'border-danger-red focus:border-danger-red bg-danger-red/5'
+                  : 'border-white/10 focus:border-teal-accent'
               }`}
             />
+            <label 
+              htmlFor="auth-age"
+              className="absolute left-4 top-2.5 text-xs text-text-muted transition-all-custom peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2.5 peer-focus:text-xs peer-focus:text-teal-accent pointer-events-none font-heading"
+            >
+              Age *
+            </label>
             {errors.age && (
-              <p className="text-red-600 text-sm mt-1">{errors.age}</p>
+              <p className="text-danger-red text-sm mt-1.5 flex items-center font-body">
+                <span className="mr-1">⚠️</span> {errors.age}
+              </p>
             )}
           </div>
 
           {/* Phone Field */}
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Phone Number *
-            </label>
+          <div className="relative">
             <input
               type="tel"
               name="phone"
+              id="auth-phone"
               value={formData.phone}
               onChange={handleInputChange}
-              placeholder="Enter 10-digit phone number"
-              className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+              placeholder=" "
+              className={`peer w-full px-4 pt-6 pb-2 bg-white/5 border-b-2 focus:outline-none transition-all-custom font-body text-text-primary rounded-t-lg ${
                 errors.phone
-                  ? 'border-red-500 focus:ring-red-500'
-                  : 'border-gray-300 focus:ring-blue-500'
+                  ? 'border-danger-red focus:border-danger-red bg-danger-red/5'
+                  : 'border-white/10 focus:border-teal-accent'
               }`}
             />
+            <label 
+              htmlFor="auth-phone"
+              className="absolute left-4 top-2.5 text-xs text-text-muted transition-all-custom peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2.5 peer-focus:text-xs peer-focus:text-teal-accent pointer-events-none font-heading"
+            >
+              Phone Number *
+            </label>
             {errors.phone && (
-              <p className="text-red-600 text-sm mt-1">{errors.phone}</p>
+              <p className="text-danger-red text-sm mt-1.5 flex items-center font-body">
+                <span className="mr-1">⚠️</span> {errors.phone}
+              </p>
             )}
           </div>
 
           {/* Email Field */}
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Email Address *
-            </label>
+          <div className="relative">
             <input
               type="email"
               name="email"
+              id="auth-email"
               value={formData.email}
               onChange={handleInputChange}
-              placeholder="Enter your email"
-              className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+              placeholder=" "
+              className={`peer w-full px-4 pt-6 pb-2 bg-white/5 border-b-2 focus:outline-none transition-all-custom font-body text-text-primary rounded-t-lg ${
                 errors.email
-                  ? 'border-red-500 focus:ring-red-500'
-                  : 'border-gray-300 focus:ring-blue-500'
+                  ? 'border-danger-red focus:border-danger-red bg-danger-red/5'
+                  : 'border-white/10 focus:border-teal-accent'
               }`}
             />
+            <label 
+              htmlFor="auth-email"
+              className="absolute left-4 top-2.5 text-xs text-text-muted transition-all-custom peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2.5 peer-focus:text-xs peer-focus:text-teal-accent pointer-events-none font-heading"
+            >
+              Email Address *
+            </label>
             {errors.email && (
-              <p className="text-red-600 text-sm mt-1">{errors.email}</p>
+              <p className="text-danger-red text-sm mt-1.5 flex items-center font-body">
+                <span className="mr-1">⚠️</span> {errors.email}
+              </p>
             )}
           </div>
 
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-colors mt-6"
+            className="w-full bg-gradient-to-r from-teal-accent to-teal-400 text-dark-navy font-bold h-[52px] rounded-full transition-all duration-200 active-scale-down mt-6 flex items-center justify-center gap-2 font-heading tracking-wide shadow-[0_0_12px_rgba(45,212,191,0.25)] hover:shadow-[0_0_20px_rgba(45,212,191,0.45)]"
           >
             {isLoginMode ? 'Login' : 'Create Account'}
           </button>
         </form>
 
         {/* Footer Note */}
-        <p className="text-xs text-gray-500 text-center mt-4">
+        <p className="text-xs text-text-muted text-center mt-4 font-body">
           * All fields are required
         </p>
       </div>

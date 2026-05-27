@@ -26,51 +26,56 @@ export default function PrescriptionDecoderPage({ onNavigate }) {
   const getUrgencyColor = (level) => {
     switch (level) {
       case 'High':
-        return 'bg-red-100 text-red-800 border-red-300';
+        return 'bg-danger-red/10 text-danger-red border border-danger-red/20';
       case 'Medium':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-300';
+        return 'bg-warning-amber/10 text-warning-amber border border-warning-amber/20';
       case 'Low':
-        return 'bg-green-100 text-green-800 border-green-300';
+        return 'bg-accent/10 text-accent border border-accent/20';
       default:
-        return 'bg-blue-100 text-blue-800 border-blue-300';
+        return 'bg-black/[0.03] text-text-primary border border-border-warm';
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4">
+    <div className="min-h-screen bg-warm-white py-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <button
             onClick={() => onNavigate('dashboard')}
-            className="text-blue-600 hover:text-blue-800 flex items-center mb-4 font-medium"
+            className="text-accent hover:text-accent-dark flex items-center mb-4 font-semibold font-heading transition-colors active-scale-down text-sm"
           >
             ← Back to Dashboard
           </button>
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Prescription Decoder</h1>
-          <p className="text-gray-600">Upload your prescription image to understand your medicines, dosages, and warnings</p>
+          <h1 className="text-3xl md:text-5xl font-extrabold font-heading text-text-primary mb-2">Prescription Decoder</h1>
+          <p className="text-text-muted font-body">Upload your prescription image to understand your medicines, dosages, and warnings</p>
         </div>
 
         {!result ? (
           // Upload Section
-          <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-200">
+          <div className="glass-card p-8 border border-border-warm shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
             <UploadSection onFileSelected={handleFileSelected} acceptedTypes="image/*" />
             
             {file && !isLoading && (
-              <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                <p className="text-green-800 font-medium">
-                  ✓ File selected: {file.name}
+              <div className="mt-6 p-4 bg-accent/10 border border-accent/20 rounded-xl">
+                <p className="text-accent font-medium font-body flex items-center gap-2">
+                  <span>✓</span> File selected: <span className="font-mono text-xs">{file.name}</span>
                 </p>
               </div>
             )}
 
             {isLoading && (
-              <div className="mt-8 text-center">
+              <div className="mt-8 text-center space-y-4">
                 <div className="inline-block">
-                  <div className="animate-spin rounded-full h-12 w-12 border-4 border-green-200 border-t-green-600"></div>
+                  <div className="animate-spin rounded-full h-12 w-12 border-4 border-accent/10 border-t-accent"></div>
                 </div>
-                <p className="text-gray-600 font-medium mt-4">Decoding prescription...</p>
-                <p className="text-gray-500 text-sm">Extracting medicine information</p>
+                <div className="max-w-xs mx-auto">
+                  <div className="w-full h-1.5 bg-black/5 rounded-full overflow-hidden">
+                    <div className="shimmer-progress-bar h-full rounded-full w-full"></div>
+                  </div>
+                </div>
+                <p className="text-text-primary font-heading font-medium">Decoding prescription...</p>
+                <p className="text-text-muted text-sm font-body">Extracting medicine information</p>
               </div>
             )}
           </div>
@@ -78,13 +83,13 @@ export default function PrescriptionDecoderPage({ onNavigate }) {
           // Results Section
           <div>
             {/* File Info Card */}
-            <div className="bg-green-50 border-l-4 border-green-500 rounded-lg p-6 mb-8">
-              <div className="flex justify-between items-start">
+            <div className="bg-black/[0.02] border border-border-warm rounded-2xl p-6 mb-8">
+              <div className="flex justify-between items-start sm:items-center flex-col sm:flex-row gap-4">
                 <div>
-                  <h2 className="text-lg font-bold text-green-900 mb-2">Prescription Decoded</h2>
-                  <p className="text-green-700 text-sm">File: {file?.name}</p>
+                  <h2 className="text-lg font-bold font-heading text-text-primary mb-1">Prescription Decoded</h2>
+                  <p className="text-text-muted text-sm font-mono break-all">File: {file?.name}</p>
                 </div>
-                <div className={`border px-4 py-2 rounded-full font-semibold text-sm ${getUrgencyColor(result.urgency)}`}>
+                <div className={`border px-4 py-2 rounded-full font-heading font-semibold text-xs uppercase tracking-wider ${getUrgencyColor(result.urgency)}`}>
                   {result.urgency} Priority
                 </div>
               </div>
@@ -92,7 +97,9 @@ export default function PrescriptionDecoderPage({ onNavigate }) {
 
             {/* Medicines List */}
             <div className="mb-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Medicines</h3>
+              <h3 className="text-xl font-bold font-heading text-text-primary mb-6 flex items-center gap-2">
+                <span>💊</span> Medicines
+              </h3>
               <div className="space-y-4">
                 {result.medicines && result.medicines.length > 0 ? (
                   result.medicines.map((medicine, idx) => (
@@ -105,36 +112,51 @@ export default function PrescriptionDecoderPage({ onNavigate }) {
                     />
                   ))
                 ) : (
-                  <p className="text-center text-gray-500 py-8">No medicines found</p>
+                  <p className="text-center text-text-muted py-8 font-body">No medicines found</p>
                 )}
               </div>
             </div>
 
             {/* Important Notes */}
-            <div className="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
-              <h4 className="font-bold text-red-900 mb-3 flex items-center">
-                <span className="mr-2 text-xl">⚠️</span> Important Notes
+            <div className="bg-danger-red/5 border border-danger-red/15 rounded-2xl p-6 mb-8 font-body">
+              <h4 className="font-bold font-heading text-danger-red mb-3 flex items-center gap-2">
+                <span className="text-xl">⚠️</span> Important Notes
               </h4>
-              <ul className="space-y-2 text-red-900 text-sm">
-                <li>• Always follow the prescribed dosage as indicated</li>
-                <li>• Do not skip doses unless advised by your doctor</li>
-                <li>• Store medicines in cool, dry places away from moisture</li>
-                <li>• Inform your doctor of any allergies or side effects</li>
-                <li>• Complete the full course of antibiotics if prescribed</li>
+              <ul className="space-y-2 text-text-muted text-sm font-body">
+                <li className="flex items-start gap-1.5">
+                  <span className="text-danger-red font-bold">•</span>
+                  <span>Always follow the prescribed dosage as indicated</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="text-danger-red font-bold">•</span>
+                  <span>Do not skip doses unless advised by your doctor</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="text-danger-red font-bold">•</span>
+                  <span>Store medicines in cool, dry places away from moisture</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="text-danger-red font-bold">•</span>
+                  <span>Inform your doctor of any allergies or side effects</span>
+                </li>
+                <li className="flex items-start gap-1.5">
+                  <span className="text-danger-red font-bold">•</span>
+                  <span>Complete the full course of antibiotics if prescribed</span>
+                </li>
               </ul>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <button
                 onClick={handleReset}
-                className="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
+                className="flex-1 bg-gradient-to-r from-accent to-accent-dark text-white font-bold h-[52px] rounded-full transition-all duration-200 active-scale-down font-heading tracking-wide flex items-center justify-center gap-2 shadow-[0_0_12px_rgba(201,169,110,0.2)] hover:shadow-[0_0_20px_rgba(201,169,110,0.35)]"
               >
                 Decode Another Prescription
               </button>
               <button
                 onClick={() => onNavigate('dashboard')}
-                className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-900 font-bold py-3 px-6 rounded-lg transition-colors"
+                className="flex-1 bg-black/[0.03] border border-border-warm hover:bg-black/[0.06] text-text-primary font-bold h-[52px] rounded-full transition-all duration-200 active-scale-down font-heading tracking-wide flex items-center justify-center"
               >
                 Back to Home
               </button>

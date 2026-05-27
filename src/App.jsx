@@ -67,7 +67,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-warm-white text-text-primary font-body">
       {/* Landing Page */}
       {appState === 'landing' && (
         <LandingPage onGetStarted={handleGetStarted} />
@@ -82,181 +82,196 @@ export default function App() {
       {appState === 'dashboard' && user && (
         <>
           {/* Navigation Header */}
-          <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+          <header className="bg-white/80 backdrop-blur-lg border-b border-border-warm sticky top-0 z-50 transition-all duration-200">
             <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
               <button
                 onClick={() => handleNavigate('dashboard')}
-                className="flex items-center space-x-2 text-xl font-bold text-blue-600 hover:text-blue-800 transition-colors"
+                className="flex items-center space-x-2 text-xl font-extrabold tracking-wider text-accent hover:text-accent-dark transition-all duration-200 font-heading active-scale-down"
               >
-                <span className="text-3xl">🏥</span>
-                <span>Health Insights</span>
+                <span className="text-2xl filter drop-shadow-[0_0_8px_rgba(201,169,110,0.3)]">🏥</span>
+                <span className="bg-gradient-to-r from-accent to-accent-dark bg-clip-text text-transparent">MediScan AI</span>
               </button>
 
-              <nav className="hidden md:flex items-center space-x-6">
+              <nav className="hidden md:flex items-center space-x-4">
                 <button
                   onClick={() => handleNavigate('dashboard')}
-                  className={`px-3 py-2 rounded-lg transition-colors ${
+                  className={`px-3 py-2 rounded-lg transition-all duration-200 font-medium font-heading active-scale-down flex items-center gap-1.5 ${
                     currentPage === 'dashboard'
-                      ? 'bg-blue-100 text-blue-700 font-semibold'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? 'bg-accent/10 text-accent border border-accent/20 active-accent-glow'
+                      : 'text-text-muted hover:text-text-primary hover:bg-black/5 border border-transparent'
                   }`}
                 >
-                  🏠 Dashboard
+                  <span>🏠 Dashboard</span>
+                  {currentPage === 'dashboard' && <span className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse active-accent-glow"></span>}
                 </button>
                 <button
                   onClick={() => handleNavigate('report')}
-                  className={`px-3 py-2 rounded-lg transition-colors ${
+                  className={`px-3 py-2 rounded-lg transition-all duration-200 font-medium font-heading active-scale-down flex items-center gap-1.5 ${
                     currentPage === 'report'
-                      ? 'bg-blue-100 text-blue-700 font-semibold'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? 'bg-accent/10 text-accent border border-accent/20 active-accent-glow'
+                      : 'text-text-muted hover:text-text-primary hover:bg-black/5 border border-transparent'
                   }`}
                 >
-                  📋 Reports
+                  <span>📋 Reports</span>
+                  {currentPage === 'report' && <span className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse active-accent-glow"></span>}
                 </button>
                 <button
                   onClick={() => handleNavigate('prescription')}
-                  className={`px-3 py-2 rounded-lg transition-colors ${
+                  className={`px-3 py-2 rounded-lg transition-all duration-200 font-medium font-heading active-scale-down flex items-center gap-1.5 ${
                     currentPage === 'prescription'
-                      ? 'bg-blue-100 text-blue-700 font-semibold'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? 'bg-accent/10 text-accent border border-accent/20 active-accent-glow'
+                      : 'text-text-muted hover:text-text-primary hover:bg-black/5 border border-transparent'
                   }`}
                 >
-                  💊 Prescriptions
+                  <span>💊 Prescriptions</span>
+                  {currentPage === 'prescription' && <span className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse active-accent-glow"></span>}
                 </button>
                 <button
                   onClick={() => handleNavigate('skin')}
-                  className={`px-3 py-2 rounded-lg transition-colors ${
+                  className={`px-3 py-2 rounded-lg transition-all duration-200 font-medium font-heading active-scale-down flex items-center gap-1.5 ${
                     currentPage === 'skin'
-                      ? 'bg-blue-100 text-blue-700 font-semibold'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? 'bg-accent/10 text-accent border border-accent/20 active-accent-glow'
+                      : 'text-text-muted hover:text-text-primary hover:bg-black/5 border border-transparent'
                   }`}
                 >
-                  🧴 Skin
+                  <span>🧴 Skin</span>
+                  {currentPage === 'skin' && <span className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse active-accent-glow"></span>}
                 </button>
                 <button
                   onClick={() => handleNavigate('summary')}
-                  className={`px-3 py-2 rounded-lg transition-colors ${
+                  className={`px-3 py-2 rounded-lg transition-all duration-200 font-medium font-heading active-scale-down flex items-center gap-1.5 ${
                     currentPage === 'summary'
-                      ? 'bg-blue-100 text-blue-700 font-semibold'
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? 'bg-accent/10 text-accent border border-accent/20 active-accent-glow'
+                      : 'text-text-muted hover:text-text-primary hover:bg-black/5 border border-transparent'
                   }`}
                 >
-                  📊 Summary
+                  <span>📊 Summary</span>
+                  {currentPage === 'summary' && <span className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse active-accent-glow"></span>}
                 </button>
               </nav>
 
               {/* User Info and Logout */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <div className="text-right hidden sm:block">
-                  <p className="text-sm font-semibold text-gray-900">Welcome, {user.name}</p>
-                  <p className="text-xs text-gray-500">{user.email}</p>
+                  <p className="text-sm font-semibold text-text-primary font-heading">Welcome, {user.name}</p>
+                  <p className="text-xs text-text-muted font-mono">{user.email}</p>
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+                  className="bg-danger-red hover:bg-red-700 text-white font-bold h-10 px-4 rounded-xl transition-all duration-200 active-scale-down font-body text-sm"
                 >
                   Logout
                 </button>
               </div>
             </div>
 
-            {/* Mobile Menu */}
-            <div className="md:hidden border-t border-gray-200 bg-gray-50 px-4 py-3 flex gap-2 overflow-x-auto">
+            {/* Mobile Menu - Frosted Glass Floating Bottom Tab Bar */}
+            <div className="md:hidden fixed bottom-4 left-4 right-4 bg-white/90 backdrop-blur-xl border border-border-warm px-6 py-3.5 flex justify-between items-center rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.1)] z-50">
               <button
                 onClick={() => handleNavigate('dashboard')}
-                className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${
-                  currentPage === 'dashboard'
-                    ? 'bg-blue-100 text-blue-700 font-semibold'
-                    : 'bg-white text-gray-700 border border-gray-200'
+                className={`flex flex-col items-center gap-1 transition-all duration-200 active-scale-down ${
+                  currentPage === 'dashboard' ? 'text-accent scale-105' : 'text-text-muted'
                 }`}
               >
-                Dashboard
+                <span className="text-xl">🏠</span>
+                <span className="text-[10px] font-heading font-semibold flex items-center gap-1">
+                  Dashboard
+                  {currentPage === 'dashboard' && <span className="w-1 h-1 bg-accent rounded-full active-accent-glow"></span>}
+                </span>
               </button>
               <button
                 onClick={() => handleNavigate('report')}
-                className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${
-                  currentPage === 'report'
-                    ? 'bg-blue-100 text-blue-700 font-semibold'
-                    : 'bg-white text-gray-700 border border-gray-200'
+                className={`flex flex-col items-center gap-1 transition-all duration-200 active-scale-down ${
+                  currentPage === 'report' ? 'text-accent scale-105' : 'text-text-muted'
                 }`}
               >
-                Reports
+                <span className="text-xl">📋</span>
+                <span className="text-[10px] font-heading font-semibold flex items-center gap-1">
+                  Reports
+                  {currentPage === 'report' && <span className="w-1 h-1 bg-accent rounded-full active-accent-glow"></span>}
+                </span>
               </button>
               <button
                 onClick={() => handleNavigate('prescription')}
-                className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${
-                  currentPage === 'prescription'
-                    ? 'bg-blue-100 text-blue-700 font-semibold'
-                    : 'bg-white text-gray-700 border border-gray-200'
+                className={`flex flex-col items-center gap-1 transition-all duration-200 active-scale-down ${
+                  currentPage === 'prescription' ? 'text-accent scale-105' : 'text-text-muted'
                 }`}
               >
-                Prescriptions
+                <span className="text-xl">💊</span>
+                <span className="text-[10px] font-heading font-semibold flex items-center gap-1">
+                  Rx
+                  {currentPage === 'prescription' && <span className="w-1 h-1 bg-accent rounded-full active-accent-glow"></span>}
+                </span>
               </button>
               <button
                 onClick={() => handleNavigate('skin')}
-                className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${
-                  currentPage === 'skin'
-                    ? 'bg-blue-100 text-blue-700 font-semibold'
-                    : 'bg-white text-gray-700 border border-gray-200'
+                className={`flex flex-col items-center gap-1 transition-all duration-200 active-scale-down ${
+                  currentPage === 'skin' ? 'text-accent scale-105' : 'text-text-muted'
                 }`}
               >
-                Skin
+                <span className="text-xl">🧴</span>
+                <span className="text-[10px] font-heading font-semibold flex items-center gap-1">
+                  Skin
+                  {currentPage === 'skin' && <span className="w-1 h-1 bg-accent rounded-full active-accent-glow"></span>}
+                </span>
               </button>
               <button
                 onClick={() => handleNavigate('summary')}
-                className={`px-3 py-2 rounded-lg text-sm whitespace-nowrap ${
-                  currentPage === 'summary'
-                    ? 'bg-blue-100 text-blue-700 font-semibold'
-                    : 'bg-white text-gray-700 border border-gray-200'
+                className={`flex flex-col items-center gap-1 transition-all duration-200 active-scale-down ${
+                  currentPage === 'summary' ? 'text-accent scale-105' : 'text-text-muted'
                 }`}
               >
-                Summary
+                <span className="text-xl">📊</span>
+                <span className="text-[10px] font-heading font-semibold flex items-center gap-1">
+                  Summary
+                  {currentPage === 'summary' && <span className="w-1 h-1 bg-accent rounded-full active-accent-glow"></span>}
+                </span>
               </button>
             </div>
           </header>
 
           {/* Main Content */}
-          <main className="flex-1">
+          <main className="flex-1 pb-24 md:pb-0">
             {renderPage()}
           </main>
 
           {/* Footer */}
-          <footer className="bg-gray-900 text-gray-300 mt-16 py-12 border-t border-gray-800">
+          <footer className="bg-white text-text-muted mt-16 py-12 border-t border-border-warm font-body">
             <div className="max-w-6xl mx-auto px-4">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
                 <div>
-                  <h4 className="text-white font-bold mb-4">Health Insights</h4>
-                  <p className="text-sm text-gray-400">
+                  <h4 className="text-text-primary font-heading font-bold mb-4">MediScan AI</h4>
+                  <p className="text-sm text-text-muted leading-relaxed">
                     Understand your health instantly with AI-powered analysis.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-white font-bold mb-4">Features</h4>
+                  <h4 className="text-text-primary font-heading font-bold mb-4">Features</h4>
                   <ul className="space-y-2 text-sm">
-                    <li><a href="#" className="hover:text-white transition-colors">Lab Reports</a></li>
-                    <li><a href="#" className="hover:text-white transition-colors">Prescriptions</a></li>
-                    <li><a href="#" className="hover:text-white transition-colors">Skin Analysis</a></li>
+                    <li><a href="#" className="hover:text-accent transition-all duration-200">Lab Reports</a></li>
+                    <li><a href="#" className="hover:text-accent transition-all duration-200">Prescriptions</a></li>
+                    <li><a href="#" className="hover:text-accent transition-all duration-200">Skin Analysis</a></li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="text-white font-bold mb-4">Company</h4>
+                  <h4 className="text-text-primary font-heading font-bold mb-4">Company</h4>
                   <ul className="space-y-2 text-sm">
-                    <li><a href="#" className="hover:text-white transition-colors">About</a></li>
-                    <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
-                    <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
+                    <li><a href="#" className="hover:text-accent transition-all duration-200">About</a></li>
+                    <li><a href="#" className="hover:text-accent transition-all duration-200">Contact</a></li>
+                    <li><a href="#" className="hover:text-accent transition-all duration-200">Careers</a></li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="text-white font-bold mb-4">Legal</h4>
+                  <h4 className="text-text-primary font-heading font-bold mb-4">Legal</h4>
                   <ul className="space-y-2 text-sm">
-                    <li><a href="#" className="hover:text-white transition-colors">Privacy</a></li>
-                    <li><a href="#" className="hover:text-white transition-colors">Terms</a></li>
-                    <li><a href="#" className="hover:text-white transition-colors">Disclaimer</a></li>
+                    <li><a href="#" className="hover:text-accent transition-all duration-200">Privacy Policy</a></li>
+                    <li><a href="#" className="hover:text-accent transition-all duration-200">Terms of Service</a></li>
+                    <li><a href="#" className="hover:text-accent transition-all duration-200">Medical Disclaimer</a></li>
                   </ul>
                 </div>
               </div>
-              <div className="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
-                <p>&copy; 2025 Health Insights. All rights reserved.</p>
+              <div className="border-t border-border-warm pt-8 text-center text-sm text-text-muted">
+                <p>&copy; 2026 MediScan AI. All rights reserved.</p>
               </div>
             </div>
           </footer>

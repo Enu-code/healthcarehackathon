@@ -42,44 +42,78 @@ export default function DashboardPage({ onNavigate, user, prescriptions }) {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-warm-white text-text-primary">
       {/* Welcome Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white py-8 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">
-            Welcome, {user?.name || 'User'}! 👋
-          </h1>
-          <p className="text-blue-100">
-            Manage your health insights, prescriptions, and medical records all in one place.
-          </p>
+      <div className="relative py-12 px-4 bg-gradient-to-br from-accent/5 via-accent-secondary/5 to-transparent border-b border-border-warm overflow-hidden">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div>
+            <h1 className="text-3xl md:text-5xl font-extrabold font-heading text-text-primary mb-3 tracking-tight">
+              Welcome, {user?.name || 'User'}! 👋
+            </h1>
+            <p className="text-text-muted font-body text-base max-w-xl">
+              Manage your health insights, prescriptions, and medical records all in one place.
+            </p>
+          </div>
+          
+          {/* Health Score circular ring */}
+          <div className="glass-card flex items-center gap-5 p-5 pr-8 border border-border-warm select-none shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
+            <div className="relative w-20 h-20 flex items-center justify-center">
+              <svg className="w-full h-full transform -rotate-90">
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="34"
+                  className="stroke-black/5 fill-none"
+                  strokeWidth="6"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="34"
+                  className="stroke-accent fill-none transition-all duration-1000 ease-out"
+                  strokeWidth="6"
+                  strokeDasharray={2 * Math.PI * 34}
+                  strokeDashoffset={2 * Math.PI * 34 - (62 / 100) * (2 * Math.PI * 34)}
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="absolute text-xl font-bold font-mono text-accent">
+                62
+              </span>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-text-muted uppercase tracking-wider font-heading mb-0.5">Health Score</p>
+              <p className="text-lg font-bold font-heading text-text-primary">Moderate</p>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-4 py-12">
         {/* Tabs */}
-        <div className="flex flex-wrap gap-4 mb-8 border-b border-gray-300">
+        <div className="flex gap-2 mb-8 border-b border-border-warm pb-0.5">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`px-6 py-3 font-semibold transition-all border-b-2 ${
+            className={`px-6 py-3 font-heading font-semibold transition-all duration-200 active-scale-down flex items-center gap-1.5 border-b-2 ${
               activeTab === 'overview'
-                ? 'border-blue-600 text-blue-600'
-                : 'border-transparent text-gray-600 hover:text-gray-900'
+                ? 'border-accent text-accent'
+                : 'border-transparent text-text-muted hover:text-text-primary'
             }`}
           >
             🏠 Overview
           </button>
           <button
             onClick={() => setActiveTab('prescriptions')}
-            className={`px-6 py-3 font-semibold transition-all border-b-2 relative ${
+            className={`px-6 py-3 font-heading font-semibold transition-all duration-200 active-scale-down flex items-center gap-1.5 border-b-2 relative ${
               activeTab === 'prescriptions'
-                ? 'border-blue-600 text-blue-600'
-                : 'border-transparent text-gray-600 hover:text-gray-900'
+                ? 'border-accent text-accent'
+                : 'border-transparent text-text-muted hover:text-text-primary'
             }`}
           >
             💊 Prescriptions
             {prescriptions.length > 0 && (
-              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full h-6 w-6 flex items-center justify-center">
+              <span className="bg-danger-red text-white text-[10px] font-extrabold rounded-full h-5 w-5 flex items-center justify-center font-mono">
                 {prescriptions.length}
               </span>
             )}
@@ -91,59 +125,76 @@ export default function DashboardPage({ onNavigate, user, prescriptions }) {
           <div className="space-y-12">
             {/* Feature Cards */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Quick Access</h2>
+              <h2 className="text-xl font-bold font-heading text-text-primary mb-6 flex items-center gap-2">
+                <span>⚡</span> Quick Access
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {features.map((feature) => (
                   <button
                     key={feature.id}
                     onClick={() => onNavigate(feature.id)}
-                    className="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                    className="group text-left glass-card glass-card-hover overflow-hidden transition-all-custom flex flex-col justify-between active-scale-down border border-border-warm relative h-64 shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
                   >
-                    {/* Gradient Background */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${feature.color}`}></div>
+                    {/* Top soft gradient edge bar */}
+                    <div className={`h-1.5 w-full bg-gradient-to-r ${feature.color}`} />
                     
                     {/* Content */}
-                    <div className="relative z-10 p-8 text-white h-full flex flex-col justify-between">
-                      <div className="text-5xl mb-4">{feature.icon}</div>
-                      <div className="text-left">
-                        <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
-                        <p className="text-blue-50 text-sm">{feature.description}</p>
+                    <div className="p-6 flex-1 flex flex-col justify-between">
+                      <div className="text-4xl group-hover:scale-110 transition-transform duration-200 select-none">
+                        {feature.icon}
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-bold font-heading text-text-primary mb-2 group-hover:text-accent transition-colors duration-200">
+                          {feature.title}
+                        </h3>
+                        <p className="text-text-muted text-xs font-body leading-relaxed">
+                          {feature.description}
+                        </p>
                       </div>
                     </div>
-
-                    {/* Hover Effect */}
-                    <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Recent Analysis Section */}
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-200">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Recent Analysis</h2>
+            <div className="glass-card p-8 border border-border-warm shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+              <h2 className="text-xl font-bold font-heading text-text-primary mb-6 flex items-center gap-2">
+                <span>📅</span> Recent Analysis
+              </h2>
               
               <div className="space-y-4">
                 {recentAnalysis.length > 0 ? (
-                  recentAnalysis.map((item, idx) => (
-                    <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:bg-gray-100 transition-colors">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-xl">
-                          📅
+                  recentAnalysis.map((item, idx) => {
+                    const isHighUrgency = item.status.toLowerCase().includes('high');
+                    const isModerate = item.status.toLowerCase().includes('moderate');
+                    const statusBadgeColor = isHighUrgency
+                      ? 'bg-danger-red/10 text-danger-red border border-danger-red/20'
+                      : isModerate
+                      ? 'bg-warning-amber/10 text-warning-amber border border-warning-amber/20'
+                      : 'bg-accent/10 text-accent border border-accent/20';
+
+                    return (
+                      <div key={idx} className="flex items-center justify-between p-4 bg-black/[0.02] rounded-xl border border-border-warm hover:border-accent/30 hover:bg-black/[0.04] transition-all duration-200">
+                        <div className="flex items-center space-x-4">
+                          <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center text-lg select-none">
+                            📊
+                          </div>
+                          <div>
+                            <p className="font-semibold font-heading text-text-primary text-sm sm:text-base">{item.type}</p>
+                            <p className="text-xs text-text-muted font-mono">{item.date}</p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="font-semibold text-gray-900">{item.type}</p>
-                          <p className="text-sm text-gray-600">{item.date}</p>
+                        <div className="text-right">
+                          <span className={`inline-block px-3 py-1 text-xs font-semibold rounded-full ${statusBadgeColor}`}>
+                            {item.status}
+                          </span>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <span className="inline-block px-3 py-1 text-sm font-medium text-gray-700 bg-gray-200 rounded-full">
-                          {item.status}
-                        </span>
-                      </div>
-                    </div>
-                  ))
+                    );
+                  })
                 ) : (
-                  <p className="text-center text-gray-500 py-8">No analysis history yet</p>
+                  <p className="text-center text-text-muted py-8 font-body">No analysis history yet</p>
                 )}
               </div>
             </div>

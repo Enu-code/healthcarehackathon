@@ -26,51 +26,56 @@ export default function ReportAnalyzerPage({ onNavigate }) {
   const getUrgencyColor = (level) => {
     switch (level) {
       case 'High':
-        return 'bg-red-100 text-red-800 border-red-300';
+        return 'bg-danger-red/10 text-danger-red border border-danger-red/20';
       case 'Medium':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-300';
+        return 'bg-warning-amber/10 text-warning-amber border border-warning-amber/20';
       case 'Low':
-        return 'bg-green-100 text-green-800 border-green-300';
+        return 'bg-accent/10 text-accent border border-accent/20';
       default:
-        return 'bg-blue-100 text-blue-800 border-blue-300';
+        return 'bg-black/[0.03] text-text-primary border border-border-warm';
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4">
+    <div className="min-h-screen bg-warm-white py-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <button
             onClick={() => onNavigate('dashboard')}
-            className="text-blue-600 hover:text-blue-800 flex items-center mb-4 font-medium"
+            className="text-accent hover:text-accent-dark flex items-center mb-4 font-semibold font-heading transition-colors active-scale-down text-sm"
           >
             ← Back to Dashboard
           </button>
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Lab Report Analyzer</h1>
-          <p className="text-gray-600">Upload your lab report (PDF or image) to get instant health insights</p>
+          <h1 className="text-3xl md:text-5xl font-extrabold font-heading text-text-primary mb-2">Lab Report Analyzer</h1>
+          <p className="text-text-muted font-body">Upload your lab report (PDF or image) to get instant health insights</p>
         </div>
 
         {!result ? (
           // Upload Section
-          <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-200">
+          <div className="glass-card p-8 border border-border-warm shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
             <UploadSection onFileSelected={handleFileSelected} acceptedTypes=".pdf,image/*" />
             
             {file && !isLoading && (
-              <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                <p className="text-green-800 font-medium">
-                  ✓ File selected: {file.name}
+              <div className="mt-6 p-4 bg-accent/10 border border-accent/20 rounded-xl">
+                <p className="text-accent font-medium font-body flex items-center gap-2">
+                  <span>✓</span> File selected: <span className="font-mono text-xs">{file.name}</span>
                 </p>
               </div>
             )}
 
             {isLoading && (
-              <div className="mt-8 text-center">
+              <div className="mt-8 text-center space-y-4">
                 <div className="inline-block">
-                  <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-200 border-t-blue-600"></div>
+                  <div className="animate-spin rounded-full h-12 w-12 border-4 border-accent/10 border-t-accent"></div>
                 </div>
-                <p className="text-gray-600 font-medium mt-4">Analyzing your report...</p>
-                <p className="text-gray-500 text-sm">This may take a moment</p>
+                <div className="max-w-xs mx-auto">
+                  <div className="w-full h-1.5 bg-black/5 rounded-full overflow-hidden">
+                    <div className="shimmer-progress-bar h-full rounded-full w-full"></div>
+                  </div>
+                </div>
+                <p className="text-text-primary font-heading font-medium">Analyzing your report...</p>
+                <p className="text-text-muted text-sm font-body">This may take a moment</p>
               </div>
             )}
           </div>
@@ -78,13 +83,13 @@ export default function ReportAnalyzerPage({ onNavigate }) {
           // Results Section
           <div>
             {/* File Info Card */}
-            <div className="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-6 mb-8">
-              <div className="flex justify-between items-start">
+            <div className="bg-black/[0.02] border border-border-warm rounded-2xl p-6 mb-8">
+              <div className="flex justify-between items-start sm:items-center flex-col sm:flex-row gap-4">
                 <div>
-                  <h2 className="text-lg font-bold text-blue-900 mb-2">Report Analyzed</h2>
-                  <p className="text-blue-700 text-sm">File: {file?.name}</p>
+                  <h2 className="text-lg font-bold font-heading text-text-primary mb-1">Report Analyzed</h2>
+                  <p className="text-text-muted text-sm font-mono break-all">File: {file?.name}</p>
                 </div>
-                <div className={`border px-4 py-2 rounded-full font-semibold text-sm ${getUrgencyColor(result.urgency)}`}>
+                <div className={`border px-4 py-2 rounded-full font-heading font-semibold text-xs uppercase tracking-wider ${getUrgencyColor(result.urgency)}`}>
                   🚨 {result.urgency} Urgency
                 </div>
               </div>
@@ -134,16 +139,16 @@ export default function ReportAnalyzerPage({ onNavigate }) {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-4 mt-8">
+            <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <button
                 onClick={handleReset}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
+                className="flex-1 bg-gradient-to-r from-accent to-accent-dark text-white font-bold h-[52px] rounded-full transition-all duration-200 active-scale-down font-heading tracking-wide flex items-center justify-center gap-2 shadow-[0_0_12px_rgba(201,169,110,0.2)] hover:shadow-[0_0_20px_rgba(201,169,110,0.35)]"
               >
                 Analyze Another Report
               </button>
               <button
                 onClick={() => onNavigate('dashboard')}
-                className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-900 font-bold py-3 px-6 rounded-lg transition-colors"
+                className="flex-1 bg-black/[0.03] border border-border-warm hover:bg-black/[0.06] text-text-primary font-bold h-[52px] rounded-full transition-all duration-200 active-scale-down font-heading tracking-wide flex items-center justify-center"
               >
                 Back to Home
               </button>
